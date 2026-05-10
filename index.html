@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneUI Customization Apps</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+        .header-bar { background-color: #800000; padding: 15px; display: flex; justify-content: center; align-items: center; font-size: 18px; font-weight: bold; border-bottom: 2px solid #ff0000; }
+        .container { display: flex; min-height: 100vh; }
+        .sidebar { width: 35%; background-color: #0a0a0a; border-right: 1px solid #333; padding: 10px; font-size: 12px; flex-shrink: 0; }
+        
+        /* Başlıkları daha belirgin yaptık */
+        .sidebar h3 { font-size: 11px; color: #888; margin-bottom: 10px; margin-top: 15px; text-transform: uppercase; border-bottom: 1px solid #222; padding-bottom: 5px; }
+        .sidebar h3:first-child { margin-top: 5px; }
+
+        .device-link { display: block; color: #ff0000; text-decoration: none; margin-bottom: 10px; cursor: pointer; padding: 5px; border-radius: 4px; }
+        .device-link:hover { background-color: #1a1a1a; color: #fff; }
+        .main-content { width: 65%; padding: 10px; }
+        .content-section { display: none; }
+        .active-section { display: block; }
+        table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 20px; }
+        th { background-color: #1a1a1a; color: #888; text-align: left; padding: 8px; border-bottom: 1px solid #333; }
+        td { padding: 10px 8px; border-bottom: 1px solid #222; }
+
+        /* Linklerin mor olmasını engelleyen stil */
+        .download-link, .download-link:visited { 
+            color: #ff0000 !important; 
+            text-decoration: none; 
+            font-weight: bold; 
+        }
+        .download-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer-text {
+            text-align: center; 
+            color: #555; 
+            font-size: 10px; 
+            margin-top: 50px; 
+            font-family: 'Montserrat', sans-serif;
+            padding-bottom: 40px;
+        }
+        .footer-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        .footer-btn {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 10px;
+            background-color: #800000;
+            padding: 6px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+            border: 1px solid #ff0000;
+        }
+        .footer-btn:hover {
+            background-color: #fff;
+            color: #800000;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-bar">OneUI Customization Apps</div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>Samsung Tools</h3>
+            <a onclick="showSection('odin')" class="device-link">Odin Flash Tool</a>
+            <a onclick="showSection('frija')" class="device-link">Frija Firmware</a>
+            <a onclick="showSection('drivers')" class="device-link">Samsung Drivers</a>
+            <a onclick="showSection('adb')" class="device-link">ADB & Fastboot</a>
+
+            <h3>Customization Applications</h3>
+            <a onclick="showSection('good-lock')" class="device-link">Good Lock</a>
+            <a onclick="showSection('home-up')" class="device-link">Home Up</a>
+            <a onclick="showSection('clock-face')" class="device-link">Clock Face</a>
+            <a onclick="showSection('theme-park')" class="device-link">Theme Park</a>
+            <a onclick="showSection('one-hand')" class="device-link">One Hand Op.</a>
+            <a onclick="showSection('sound-assistant')" class="device-link">Sound Assistant</a>
+            <a onclick="showSection('navstar')" class="device-link">NavStar</a>
+            <a onclick="showSection('multistar')" class="device-link">MultiStar</a>
+            <a onclick="showSection('keys-cafe')" class="device-link">Keys Cafe</a>
+            <a onclick="showSection('camera-assistant')" class="device-link">Camera Assistant</a>
+            <a onclick="showSection('wonderland')" class="device-link">Wonderland</a>
+            <a onclick="showSection('pentastic')" class="device-link">Pentastic</a>
+            <a onclick="showSection('app-booster')" class="device-link">App Booster</a>
+            <a onclick="showSection('samsung-members')" class="device-link">Samsung Members</a>
+        </div>
+
+        <div class="main-content">
+            
+            <div id="odin" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Açıklama</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Odin3 v3.14.4</td><td>Samsung Flash Aracı</td><td><a href="https://drive.google.com/file/d/1BNdSO5c5LYMC_eedyzrWUjXQzT1bmy-U/view?usp=drivesdk" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="frija" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Açıklama</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Frija v2.0.23364.3</td><td>Firmware İndirici</td><td><a href="https://drive.google.com/file/d/1I28n4lx02wTcEPVOoZT6QoUhhH8dAVfT/view?usp=drivesdk" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="drivers" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Açıklama</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Samsung USB Driver</td><td>Official Drivers for Your Samsung Devices. </td><td><a href="https://developer.samsung.com/SDP/file/a2fcaf64-7aa3-49f7-b06f-9e646590d528" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="adb" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Açıklama</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Platform Tools</td><td>ADB & Fastboot Araçları</td><td><a href="https://dl.google.com/android/repository/platform-tools-latest-windows.zip" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="good-lock" class="content-section active-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Good Lock</td><td>3.0.15.0 (arm64-v8a) (Android 12+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/good-lock-2018/samsung-good-lock-3-0-15-0-release/samsung-good-lock-3-0-15-0-android-apk-download/download/?key=ed8659a6549926ae8c69c8ade2e046741eff22d2" target="_blank" class="download-link">İndir</a></td></tr>
+                        <tr><td>Good Lock</td><td>3.0.14.2 (Android 12+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/good-lock-2018/samsung-good-lock-3-0-14-2-release/samsung-good-lock-3-0-14-2-android-apk-download/download/?key=729fd7b9c19a85f813932c5fd499bbf937902b9e" target="_blank" class="download-link">İndir</a></td></tr>
+                        <tr><td>Good Lock</td><td>3.0.14.1 (Android 12+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/good-lock-2018/samsung-good-lock-3-0-14-1-release/samsung-good-lock-3-0-14-1-android-apk-download/download/?key=2930eed9d5a5ac9d834573aae8e9ca2a78a7afa9" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="home-up" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Home Up</td><td>17.5.00.24 (Android 16+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/home-up/home-up-17-5-00-24-release/home-up-17-5-00-24-android-apk-download/download/?key=8fe801a00f3ae5ad04e955a752bb180ac943b770" target="_blank" class="download-link">İndir</a></td></tr>
+                        <tr><td>Home Up</td><td>17.5.00.18 (Android 16+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/home-up/home-up-17-5-00-18-release/home-up-17-5-00-18-android-apk-download/download/?key=2e371acdd3ef69e8b3c47bc39d1289e1073a2866" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="clock-face" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Clock Face</td><td>3.4.00.4 (arm64-v8a + arm-v7a) (Android 16+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/samsung-clockface/samsung-watchclockface-3-4-00-4-release/samsung-watchclockface-3-4-00-4-android-apk-download/download/?key=bf9b5ad6222eeb9ad7f4c41ee1cf2541f986504e" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="theme-park" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Theme Park</td><td>1.1.01.47 (arm64-v8a) (Android 14+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/samsung-theme-park/samsung-theme-park-1-1-01-47-release/samsung-theme-park-1-1-01-47-android-apk-download/download/?key=2c6e431af37f2472c047ff883e3d5953f17f8106" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="one-hand" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>One Hand Op.</td><td>8.8.11.0 (arm64-v8a + arm-v7a) (Android 13+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/one-hand-operation/samsung-one-hand-operation-8-8-11-0-release/samsung-one-hand-operation-8-8-11-0-android-apk-download/download/?key=e3ee94179d3bd819f52a6b9558a41f4e2fc62488" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="sound-assistant" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Sound Assistant</td><td>8.1.00.6 (Android 15+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/soundassistant/sound-assistant-8-1-00-6-release/sound-assistant-8-1-00-6-android-apk-download/download/?key=70df4dcbf53dcbb8046531ea6ecc09039260edb1" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="navstar" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>NavStar</td><td>8.0.00.69 (arm64-v8a + arm-v7a) (Android 16+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/samsung-navstar/samsung-navstar-8-0-00-69-release/samsung-navstar-8-0-00-69-android-apk-download/download/?key=1ceffa7634763aa3b23d2d36692281c93f5430d8" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="multistar" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>MultiStar</td><td>10.2.13 (Android 16+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/samsung-multistar/samsung-multistar-10-2-13-release/samsung-multistar-10-2-13-android-apk-download/download/?key=304fe94b65c937f0c23cc78f822b19748279bb6f" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="keys-cafe" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Keys Cafe</td><td>1.6.01.11 (Android 12+)</td><td><a href="https://www.apkmirror.com/apk/good-lock-labs/keys-cafe/keys-cafe-1-6-01-11-release/samsung-keys-cafe-1-6-01-11-android-apk-download/download/?key=4154dfcc374d188a9ce88c9a7b978ebbc177d1ba" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="camera-assistant" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Camera Assistant</td><td>4.5.00.13 (arm64-v8a + arm-v7a) (Android 16+)</td><td><a href="https://www.apkmirror.com/apk/good-lock-labs/camera-assistant/camera-assistant-4-5-00-13-release/camera-assistant-4-5-00-13-android-apk-download/download/?key=b87d870852ad7e8d95de9f87ee1d6825a6eb939e" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="wonderland" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Wonderland</td><td>1.6.16 (Android 11+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/wonderland/samsung-wonderland-1-6-16-release/samsung-wonderland-1-6-16-android-apk-download/download/?key=6defbbe21704209ae5e0793a1ce5ea46fb31d587" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="pentastic" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm⚠️(S-Pen support is mandatory.) </th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Pentastic</td><td>2.3.09 (arm64-v8a + arm-v7a) (Android 15+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/pentastic/pentastic-2-3-09-release/pentastic-2-3-09-android-apk-download/download/?key=12640b03e62f2a3845c0c7f26f5a3dab62fd74f7" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="app-booster" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>App Booster</td><td>8.5.09 (arm64-v8a + arm-v7a) (Android 12+)</td><td><a href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/app-booster/samsung-galaxy-app-booster-8-5-09-release/samsung-galaxy-app-booster-8-5-09-android-apk-download/download/?key=d703fb0ad62d9022717c7c1772275ced466585c6" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="samsung-members" class="content-section">
+                <table>
+                    <thead><tr><th>Dosya Adı</th><th>Sürüm</th><th>İndir</th></tr></thead>
+                    <tbody>
+                        <tr><td>Samsung Members</td><td>58.00.10 (Android 9+)</td><td><a href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://play.google.com/store/apps/details%3Fid%3Dcom.samsung.android.voc%26referrer%3Dutm_source%253Dgoogle%2526utm_medium%253Dorganic%2526utm_term%253Dsamsung%2Bmembers%2Bapk%26pcampaignid%3DAPPU_1_r1r_aYjpDaOvwPAPnvHMqAQ&ved=2ahUKEwjI_PCryqyUAxWjFxAIHZ44E0UQ5YQBegQIDRAC&sqi=2&usg=AOvVaw157AI-pE7V22XnE8zOj4H7" target="_blank" class="download-link">İndir</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="footer-text">
+                * Dosyalar bana ait olmamakla birlikte, zamanla daha fazla dosya ekleyeceğim, belirtilen indirme sitelerine kayıt olmamanız önerilir! * <br>
+                <strong>website by TheYXP</strong>
+                <div class="footer-links">
+                    <a href="https://youtube.com/@theyxp0?si=NgCrFlC_ubmeXNfO" target="_blank" class="footer-btn">My YouTube</a>
+                    <a href="https://www.instagram.com/theyxp0?igsh=YjRvemZxOTB6a2t0" target="_blank" class="footer-btn">My Instagram</a>
+                </div>
+            <div class="footer-links" style="margin-top: 10px;">
+                    <a href="https://youtu.be/nbL0nbeXVK8?si=FVAbotLETefLa6oW" target="_blank" class="footer-btn">Custom ROM Yükleme Rehberi [TR]</a>
+                    <a href="https://youtu.be/zw-kqOn7hDA?si=OdGPmRNsvGNA_1gS" target="_blank" class="footer-btn">Custom ROM Installation Guide [EN]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            var sections = document.getElementsByClassName('content-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active-section');
+            }
+            var target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active-section');
+            }
+        }
+    </script>
+
+</body>
+</html>
